@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple HTML using React</title>
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="./react-lib/react.development.js"></script>
+    <script src="./react-lib/react-dom.development.js"></script>
+    <script>
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+
+      function App() {
+        const [number, setNumber] = React.useState(
+          Math.floor(Math.random() * 100) + 1
+        );
+
+        const generateNumber = () => {
+          setNumber(Math.floor(Math.random() * 100) + 1);
+        };
+
+        return React.createElement(
+          "div",
+          null,
+          React.createElement("h1", null, `Generated Number: ${number}`),
+          React.createElement(
+            "h2",
+            { style: { color: "blue" } },
+            number % 2 === 0 ? "The number is even!" : "The number is odd!"
+          ),
+          React.createElement(
+            "button",
+            { onClick: generateNumber, style: { marginTop: "10px" } },
+            "Generate Again"
+          )
+        );
+      }
+
+      root.render(React.createElement(App));
+    </script>
+  </body>
+</html>
