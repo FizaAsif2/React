@@ -17,7 +17,7 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script type="text/babel">
       const nestedElement = (
-        <div id="root">
+        <div id="root1">
           <div id="parent">
             <div id="child1">
               <h1 style={{ color: "blue" }}>Hi, I'm Bob the Builder!</h1>
@@ -32,7 +32,7 @@
       );
 
       const NestedFunction = () => (
-        <div id="root">
+        <div id="root2">
           <div id="parent">
             <div id="child1">
               <h1 style={{ color: "blue" }}>Hi, I'm Bob the Builder!</h1>
@@ -46,9 +46,28 @@
         </div>
       );
 
+      function FunctionOne(){
+        return(
+          <div id="root3">
+            <div id="parent">
+              <div id="child1">
+                <h1 style={{color:"pink"}}>Hi,Doreamon here!</h1>
+                <h2> i am nobita </h2>
+              </div>
+              <div id="child2">
+                <h1 style={{color:"grey"}}>I am jhiyan ,hehe!</h1>
+                <h2>i watch dragon tales </h2>
+              </div>
+            </div>
+          </div>
+        );
+
+
+      }
+
       function PlainFunction() {
-        return (
-          <div id="root">
+        return(
+          <div id="root4">
             <div id="parent">
               <div id="child1">
                 <h1 style={{ color: "blue" }}>Hi, I'm Bob the Builder!</h1>
@@ -62,9 +81,40 @@
           </div>
         );
       }
+      function ChildFunction()
+      {return(
+          <h1>i am beginner</h1>
+          );
+      }
+      function ParentFunction()
+      {return(
+          <div id="root5">
+            <div id="parent">
+              <div id="child1">
+                <h1 style={{color:"green"}}> i dont spoil things</h1>
+              </div>
+              <div id="child2">
+                <h2 style={{color:"yellow"}}> this heading is yellow</h2>
+              </div>
+            </div>
+            <ChildFunction/>
+          </div>
+        );
+
+        }
 
       const root = ReactDOM.createRoot(document.getElementById("root"));
-      root.render(<PlainFunction />);
-    </script>
+      root.render
+      (
+      <div>  
+      <PlainFunction />
+      <FunctionOne/>
+      <ParentFunction/>
+
+      </div>
+    
+       );
+      
+   </script>
   </body>
 </html>
